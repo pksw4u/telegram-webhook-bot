@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: hermes-telegram-bot
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    envVars:
+      - key: BOT_TOKEN
+        value: "8752792166:AAGW6O9zoGNcIp3hBc3dc1O09JBM7zKiPBg"
+      - key: CHAT_ID
+        value: "1238937012"
+      - key: PORT
+        value: 5000

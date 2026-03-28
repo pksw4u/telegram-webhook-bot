@@ -1,0 +1,22 @@
+app = "hermes-telegram-bot"
+primary_region = "sin"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  BOT_TOKEN = "8752792166:AAGW6O9zoGNcIp3hBc3dc1O09JBM7zKiPBg"
+  CHAT_ID = "1238937012"
+  PORT = "5000"
+
+[[services]]
+  internal_port = 5000
+  protocol = "tcp"
+
+  [[services.ports]]
+    handlers = ["http"]
+    port = 80
+
+  [[services.ports]]
+    handlers = ["tls", "http"]
+    port = 443
